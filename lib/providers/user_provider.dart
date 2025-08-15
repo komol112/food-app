@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:food_app/screens/home_screen.dart';
+import 'package:food_app/screens/navigation_screen.dart';
 import 'package:food_app/services/firebase_service.dart';
 import 'package:go_router/go_router.dart';
 
@@ -15,13 +16,18 @@ class UserProvider extends ChangeNotifier {
   final service = FirebaseService.instance;
 
   // sign in
-  Future<void> signIn({required String email, required String password}) async {
+  Future<void> signIn(
+    BuildContext context, {
+    required String email,
+    required String password,
+  }) async {
     error = "";
     isLoading = true;
     notifyListeners();
     try {
       await service.signIn(email: email, password: password);
-      _isRegistered = true;   // Kirganda ro'yxatdan o'tgan hisoblanadi
+      _isRegistered = true; // Kirganda ro'yxatdan o'tgan hisoblanadi
+      context.go(MainNavigation.path);
       notifyListeners();
     } catch (e) {
       if (e is FirebaseException) {
@@ -52,11 +58,13 @@ class UserProvider extends ChangeNotifier {
         password: password,
         fullname: fullName,
       );
-      _isRegistered = true;   // Ro'yxatdan o'tgandan keyin flag true qilamiz
+      _isRegistered = true; // Ro'yxatdan o'tgandan keyin flag true qilamiz
       notifyListeners();
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        context.go(HomeScreen.paht);  // ro'yxatdan o'tgandan keyin home ga o'tamiz
+        context.go(
+          MainNavigation.path,
+        ); // ro'yxatdan o'tgandan keyin home ga o'tamiz
       });
     } catch (e) {
       if (e is FirebaseException) {
@@ -74,7 +82,7 @@ class UserProvider extends ChangeNotifier {
   // logout
   Future<void> logOut() async {
     await service.logOut();
-    _isRegistered = false;   // Chiqib ketganda false qilamiz
+    _isRegistered = false; // Chiqib ketganda false qilamiz
     notifyListeners();
   }
 }

@@ -1,6 +1,10 @@
+import 'dart:async';
+
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:food_app/providers/user_provider.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
 
 class RequestScreen extends StatefulWidget {
@@ -253,7 +257,50 @@ Please register first""";
                                                   ),
                                                 ),
 
-                                                onPressed: () {},
+                                                onPressed: () async {
+                                                  // Google bilan sign in
+                                                  final GoogleSignInAccount?
+                                                  googleUser =
+                                                      await GoogleSignIn.instance.authenticate(scopeHint: [
+                                                        
+                                                      ]);
+                                                        ;
+                                                  if (googleUser == null)
+                                                    return; // foydalanuvchi bekor qildi
+
+                                                  final GoogleSignInAuthentication
+                                                  googleAuth = googleUser
+                                                      .authentication;
+
+                                                  final credential =
+                                                      GoogleAuthProvider.credential(
+                                                        accessToken:
+                                                            googleAuth.idToken,
+                                                        idToken:
+                                                            googleAuth.idToken,
+                                                      );
+
+                                                  final userCredential =
+                                                      await FirebaseAuth
+                                                          .instance
+                                                          .signInWithCredential(
+                                                            credential,
+                                                          );
+
+                                                  // Natija ko‘rsatish
+                                                  final user =
+                                                      userCredential.user;
+                                                  ScaffoldMessenger.of(
+                                                    context,
+                                                  ).showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        "Xush kelibsiz, ${user?.displayName}!",
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+
                                                 child: Row(
                                                   spacing: 7,
                                                   mainAxisSize:
@@ -366,6 +413,7 @@ Please register first""";
 
                                                   onPressed: () {
                                                     provider.signIn(
+                                                      context,
                                                       email:
                                                           loginemailController
                                                               .text
