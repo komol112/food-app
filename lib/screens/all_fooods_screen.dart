@@ -19,6 +19,8 @@ class _AllFoodsScreenState extends State<AllFoodsScreen> {
 
     Future.microtask(() {
       Provider.of<RestaurantProvider>(context, listen: false).loadRestaurants();
+
+      if (!mounted) return;
     });
   }
 
@@ -49,11 +51,11 @@ class _AllFoodsScreenState extends State<AllFoodsScreen> {
 
           return SafeArea(
             child: GridView.builder(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(15),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
+                crossAxisSpacing: 15,
+                mainAxisSpacing: 15,
                 childAspectRatio: 3 / 4,
               ),
               itemCount: allFoods.length,

@@ -48,6 +48,30 @@ class FirebaseService {
     }
   }
 
+  Future<Map<String, dynamic>?> getUserProfile() async {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) {
+      log('No user is signed in');
+      return null;
+    }
+
+    log('Current UID: ${user.uid}');
+
+    try {
+      final doc = await _firestore.collection('users').doc(user.uid).get();
+      if (doc.exists) {
+        log('User profile found: ${doc.data()}');
+        return doc.data();
+      } else {
+        log('No document found for this UID in Firestore');
+        return null;
+      }
+    } catch (e) {
+      log('Get User Profile error: $e');
+      return null;
+    }
+  }
+
   Future<void> logOut() async {
     await _firebaseAuth.signOut();
   }

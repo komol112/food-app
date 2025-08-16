@@ -46,6 +46,10 @@ dependencies:
   google_maps_flutter: ^2.12.3
   google_sign_in: ^7.1.1
   carousel_slider: ^5.1.1
+  date_format: ^2.0.9
+  intl: ^0.20.2
+  geolocator: ^14.0.2
+  flutter_polyline_points: ^3.0.1
 
 dev_dependencies:
   flutter_test:

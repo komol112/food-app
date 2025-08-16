@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:food_app/screens/home_screen.dart';
 import 'package:food_app/screens/navigation_screen.dart';
+import 'package:food_app/screens/onboarding_screen.dart';
 import 'package:food_app/services/firebase_service.dart';
 import 'package:go_router/go_router.dart';
 
@@ -80,9 +81,17 @@ class UserProvider extends ChangeNotifier {
   }
 
   // logout
-  Future<void> logOut() async {
+  Future<void> logOut(BuildContext context) async {
+    isLoading = true;
+    notifyListeners();
+
     await service.logOut();
     _isRegistered = false; // Chiqib ketganda false qilamiz
+
+    isLoading = false;
+    notifyListeners();
+
+    context.go(OnboardingScreen.path);
     notifyListeners();
   }
 }

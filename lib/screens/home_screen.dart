@@ -154,10 +154,14 @@
 //   }
 // }
 
+import 'dart:developer';
+
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:food_app/providers/user_provider.dart';
+
 import 'package:food_app/screens/all_fooods_screen.dart';
+import 'package:food_app/screens/map_screen.dart';
+import 'package:food_app/widgets/book_button.dart';
 import 'package:food_app/widgets/produc_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -178,6 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List titleREklom = [];
   int selectPage = 0;
   int selectedPop = 1;
+  bool isAdded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -203,9 +208,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: GestureDetector(
-                onTap: () async {
-                  await context.read<UserProvider>().logOut();
-                },
+                onTap: () async {},
                 child: CircleAvatar(
                   backgroundImage: NetworkImage(
                     'https://cdn-icons-png.flaticon.com/512/149/149071.png',
@@ -244,10 +247,17 @@ class _HomeScreenState extends State<HomeScreen> {
                           Icon(Icons.search, color: Colors.grey),
                           SizedBox(width: 8),
                           Expanded(
-                            child: TextField(
-                              decoration: InputDecoration(
-                                hintText: 'Search',
-                                border: InputBorder.none,
+                            child: GestureDetector(
+                              onTap: () {
+                                context.push(SearchScreen.path);
+                              },
+                              child: AbsorbPointer(
+                                child: TextField(
+                                  decoration: InputDecoration(
+                                    hintText: 'Search',
+                                    border: InputBorder.none,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -320,6 +330,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           selectedPop = index;
 
                           final restaurant = provider.restaurants[index];
+
+                          log(restaurant['foods'].toString());
+
                           final food = (restaurant['foods'] as List).isNotEmpty
                               ? restaurant['foods'][0]
                               : null;
@@ -402,14 +415,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             title: Text(restaurant['name']),
                             subtitle: Text(restaurant['location']),
-                            trailing: ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.green,
-                                foregroundColor: Colors.white,
-                              ),
-                              child: Text('Book'),
-                            ),
+                            trailing: Buttonbooked(restaurant: restaurant),
                           ),
                         ),
                       );

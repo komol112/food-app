@@ -1,10 +1,12 @@
+
 import 'package:flutter/material.dart';
-import 'package:food_app/screens/map_screen.dart';
-import 'package:food_app/screens/oreder_screen.dart';
-import 'home_screen.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:food_app/screens/book_screen.dart';
+import 'package:food_app/screens/home_screen.dart';
+import 'package:food_app/screens/profile_screen.dart';
 
 class MainNavigation extends StatefulWidget {
-  static final path = "/navigation";
+  static const path = "/navigation";
   const MainNavigation({super.key});
 
   @override
@@ -16,8 +18,8 @@ class _MainNavigationState extends State<MainNavigation> {
 
   final List<Widget> _pages = [
     const HomeScreen(),
-    const OrederScreen(),
-    const MapScreen(),
+    const BookScreen(),
+    const ProfileScreen(),
   ];
 
   @override
@@ -25,9 +27,10 @@ class _MainNavigationState extends State<MainNavigation> {
     return Scaffold(
       body: Stack(
         children: [
-          _pages[_currentIndex],
+          /// Sahifalar qayta yuklanmasin -> IndexedStack ishlatamiz
+          IndexedStack(index: _currentIndex, children: _pages),
 
-          /// Floating Bottom Sheet style nav bar
+          /// Custom navigation bar
           Positioned(
             left: 0,
             right: 0,
@@ -49,24 +52,32 @@ class _MainNavigationState extends State<MainNavigation> {
                 elevation: 0,
                 currentIndex: _currentIndex,
                 onTap: (index) => setState(() => _currentIndex = index),
-                selectedItemColor: Colors.green,
-                unselectedItemColor: Colors.blueGrey.shade700,
+
                 showSelectedLabels: false,
                 showUnselectedLabels: false,
-                iconSize: 28,
                 type: BottomNavigationBarType.fixed,
-                items: const [
+
+                items: [
                   BottomNavigationBarItem(
-                    icon: Icon(Icons.home),
+                    icon: SvgPicture.asset(
+                      "assets/svgs/home.svg",
+                      color: _currentIndex == 0 ? Colors.green : null,
+                    ),
                     label: "Home",
                   ),
                   BottomNavigationBarItem(
-                    icon: Icon(Icons.calendar_today),
+                    icon: SvgPicture.asset(
+                      "assets/svgs/note.svg",
+                      color: _currentIndex == 1 ? Colors.green : null,
+                    ),
                     label: "Orders",
                   ),
                   BottomNavigationBarItem(
-                    icon: Icon(Icons.person_outline),
-                    label: "Map",
+                    icon: SvgPicture.asset(
+                      "assets/svgs/profile.svg",
+                      color: _currentIndex == 2 ? Colors.green : null,
+                    ),
+                    label: "Profile",
                   ),
                 ],
               ),
